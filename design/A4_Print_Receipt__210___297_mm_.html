@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahinder Banquet — A4 Booking Receipt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="00b606e8b8b727c3===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'print-ink': '#000000',
+        'print-paper': '#FFFFFF',
+        'light-primary': '#4E051A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B1D2F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7F5258',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEC3C9',
+        'light-on-secondary-container': '#321117',
+        'light-tertiary': '#002C16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004425',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#22191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E7D6D7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FBEAEB',
+        'light-surface-container-high': '#F5E4E5',
+        'light-surface-container-highest': '#EFDFDF',
+        'light-on-surface': '#22191A',
+        'light-on-surface-variant': '#544244',
+        'light-outline': '#877274',
+        'light-outline-variant': '#DAC0C2',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#400013',
+        'dark-primary-container': '#6B1D2F',
+        'dark-on-primary-container': '#FFD9DD',
+        'dark-secondary': '#F2B8BF',
+        'dark-on-secondary': '#321117',
+        'dark-secondary-container': '#653B41',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#97D4AA',
+        'dark-on-tertiary': '#00210F',
+        'dark-tertiary-container': '#004425',
+        'dark-on-tertiary-container': '#B2F1C5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#191112',
+        'dark-on-background': '#EFDFDF',
+        'dark-surface': '#191112',
+        'dark-surface-dim': '#140C0D',
+        'dark-surface-container-lowest': '#140C0D',
+        'dark-surface-container-low': '#22191A',
+        'dark-surface-container': '#261D1E',
+        'dark-surface-container-high': '#312829',
+        'dark-surface-container-highest': '#3C3233',
+        'dark-on-surface': '#EFDFDF',
+        'dark-on-surface-variant': '#DAC0C2',
+        'dark-outline': '#A28B8D',
+        'dark-outline-variant': '#544244',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    .a4-sheet {
+      width: 794px;
+      min-height: 1123px;
+      box-sizing: border-box;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 273mm !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        page-break-after: always;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-print-ink font-body">
+
+  <!-- Interactive Print Mode Switcher (Hidden when printing) -->
+  <div class="no-print w-[794px] mx-auto mb-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">A4 Print Mode (210 × 297 mm):</span>
+      <div class="inline-flex rounded border border-light-outline-variant overflow-hidden">
+        <button type="button" id="btn-copy-customer" onclick="setCopyMode(&#39;customer&#39;)" class="px-gutter-md py-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">Customer Copy</button>
+        <button type="button" id="btn-copy-banquet" onclick="setCopyMode(&#39;banquet&#39;)" class="px-gutter-md py-gutter-xs font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Banquet Copy</button>
+        <button type="button" id="btn-copy-both" onclick="setCopyMode(&#39;both&#39;)" class="px-gutter-md py-gutter-xs font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Both Copies (2 Pages)</button>
+      </div>
+    </div>
+    <span id="print-mode-badge" class="font-mono text-label-sm text-light-tertiary bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded border border-light-outline-variant">1 A4 Page · Customer Copy</span>
+  </div>
+
+  <!-- Printable A4 Pages Container -->
+  <div id="receipt-pages" class="flex flex-col items-center gap-gutter-lg"></div>
+
+  <script>
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    function formatEventDateFull(isoOrShort) {
+      if (!isoOrShort) return '12 December 26';
+      if (isoOrShort.includes('/')) {
+        const parts = isoOrShort.split('/');
+        if (parts.length === 3) {
+          const dd = parts[0].padStart(2, '0');
+          const mmIdx = parseInt(parts[1], 10) - 1;
+          const yy = parts[2].slice(-2);
+          return `${dd} ${MONTH_NAMES[mmIdx] || 'December'} ${yy}`;
+        }
+      }
+      if (isoOrShort.includes('-')) {
+        const parts = isoOrShort.split('-');
+        if (parts.length === 3) {
+          const yy = parts[0].slice(-2);
+          const mmIdx = parseInt(parts[1], 10) - 1;
+          const dd = parts[2].padStart(2, '0');
+          return `${dd} ${MONTH_NAMES[mmIdx] || 'December'} ${yy}`;
+        }
+      }
+      return isoOrShort;
+    }
+
+    function loadReceiptData() {
+      const defaults = {
+        firmName: 'Mahinder Banquet',
+        firmAddress: 'Plot 14, GT Karnal Road, Near Model Town Crossing, Delhi - 110009',
+        firmPhone: '+91 98110 45290, 011-27458821',
+        receiptNumber: 'MB-2026-1042',
+        bookingDate: '12/12/26',
+        customerName: 'Rajesh Kumar Sharma',
+        mobileNumber: '+91 98765 43210',
+        customerAddress: 'B-42, Gujranwala Town Part II, New Delhi - 110009',
+        eventDate: '2026-12-12',
+        eventType: 'Wedding Reception',
+        pax: '350',
+        bookingType: 'AC',
+        banquetCharges: '₹51,000',
+        approxEstimate: '₹2,45,000',
+        advanceAmount: '₹50,000',
+        notes: 'Main stage floral backdrop requested by 5:00 PM; pure vegetarian catering counter near lawn entrance.'
+      };
+      try {
+        const raw = localStorage.getItem('mb_active_receipt');
+        if (raw) return Object.assign({}, defaults, JSON.parse(raw));
+      } catch (e) {}
+      return defaults;
+    }
+
+    function buildReceiptPage(data, copyLabel) {
+      const formattedEventDate = formatEventDateFull(data.eventDate);
+      const notesHtml = data.notes && data.notes.trim()
+        ? `<div class="mt-gutter-md border border-print-ink px-gutter-md py-gutter-sm">
+             <div class="font-label text-label-sm uppercase tracking-wider text-print-ink mb-gutter-xs">Special Instructions / Notes</div>
+             <p class="font-body text-body-md text-print-ink leading-relaxed">${data.notes}</p>
+           </div>`
+        : '';
+
+      return `
+        <article class="a4-sheet bg-print-paper border border-print-ink text-print-ink">
+          <div>
+            <!-- RECEIPT HEADER -->
+            <header class="mb-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <!-- MB Logo inside circular outline on upper-left -->
+                  <div class="w-16 h-16 rounded-full border-2 border-print-ink flex items-center justify-center shrink-0">
+                    <span class="font-headline text-headline-lg text-print-ink tracking-tight">MB</span>
+                  </div>
+                  <div>
+                    <h1 class="font-headline text-display-lg-mobile text-print-ink leading-tight">${data.firmName}</h1>
+                    <p class="font-body text-body-md text-print-ink mt-gutter-xs">${data.firmAddress}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="inline-block border-2 border-print-ink px-gutter-md py-gutter-xs font-label text-label-lg uppercase tracking-wider text-print-ink">
+                    ${copyLabel}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thin horizontal dividing line below address -->
+              <hr class="border-t border-print-ink my-gutter-sm" />
+
+              <!-- Firm phone number, Booking Date, Receipt Number -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-md text-print-ink">
+                <div>
+                  <span class="font-label text-label-lg">Phone:</span>
+                  <span class="font-mono text-mono-md tabular-nums">${data.firmPhone}</span>
+                </div>
+                <div class="flex items-center gap-gutter-lg">
+                  <div>
+                    <span class="font-label text-label-lg">Booking Date:</span>
+                    <span class="font-mono text-mono-md tabular-nums">${data.bookingDate}</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-lg">Receipt No:</span>
+                    <span class="font-mono text-mono-md tabular-nums font-bold">${data.receiptNumber}</span>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <!-- FIRST BOX: CLIENT DETAILS -->
+            <section class="mb-gutter-md">
+              <h2 class="font-label text-label-lg uppercase tracking-wider text-print-ink mb-gutter-xs">Client Details</h2>
+              <table class="w-full border-collapse border border-print-ink text-left">
+                <thead>
+                  <tr class="border-b border-print-ink">
+                    <th scope="col" class="w-1/3 px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Particulars</th>
+                    <th scope="col" class="w-2/3 px-gutter-md py-gutter-sm font-label text-label-lg text-print-ink">Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Customer Name</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-lg text-print-ink">${data.customerName}</td>
+                  </tr>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Mobile Number</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-print-ink">${data.mobileNumber}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Customer Address</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md text-print-ink">${data.customerAddress}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- SECOND BOX: EVENT DETAILS -->
+            <section class="mb-gutter-md">
+              <h2 class="font-label text-label-lg uppercase tracking-wider text-print-ink mb-gutter-xs">Event Details</h2>
+              <table class="w-full border-collapse border border-print-ink text-left">
+                <thead>
+                  <tr class="border-b border-print-ink">
+                    <th scope="col" class="w-1/3 px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Particulars</th>
+                    <th scope="col" class="w-2/3 px-gutter-md py-gutter-sm font-label text-label-lg text-print-ink">Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Event Date</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-lg font-bold text-print-ink">${formattedEventDate}</td>
+                  </tr>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Event Type</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-lg text-print-ink">${data.eventType}</td>
+                  </tr>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Number of Persons</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-print-ink">${data.pax} PAX</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Booking Type</td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-lg text-print-ink">${data.bookingType}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- THIRD BOX: BANQUET DETAILS -->
+            <section class="mb-gutter-md">
+              <h2 class="font-label text-label-lg uppercase tracking-wider text-print-ink mb-gutter-xs">Banquet Details</h2>
+              <table class="w-full border-collapse border border-print-ink text-left">
+                <thead>
+                  <tr class="border-b border-print-ink">
+                    <th scope="col" class="w-1/3 px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Particulars</th>
+                    <th scope="col" class="w-2/3 px-gutter-md py-gutter-sm font-label text-label-lg text-print-ink">Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Banquet Charges</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums font-bold text-print-ink">${data.banquetCharges}</td>
+                  </tr>
+                  <tr class="border-b border-print-ink">
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Approx Estimate</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-print-ink">${data.approxEstimate}</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm border-r border-print-ink font-label text-label-lg text-print-ink">Advance Booking Amount</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums font-bold text-print-ink">${data.advanceAmount}</td>
+                  </tr>
+                </tbody>
+              </table>
+              ${notesHtml}
+            </section>
+          </div>
+
+          <!-- UNDERTAKING, CUSTOMER SIGNATURE & FOOTER -->
+          <div class="pt-gutter-md">
+            <div class="border-t border-print-ink pt-gutter-md mb-gutter-lg">
+              <p class="font-body text-body-lg text-print-ink mb-gutter-xl">
+                I hereby undertake that I will follow all the rules and regulations.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-xl pt-gutter-md">
+                <div>
+                  <div class="h-10 border-b border-print-ink mb-gutter-xs flex items-end pb-1">
+                    <span class="font-body text-body-md text-print-ink">${data.customerName}</span>
+                  </div>
+                  <div class="font-label text-label-lg text-print-ink">Customer Name</div>
+                </div>
+                <div>
+                  <div class="h-10 border-b border-print-ink mb-gutter-xs"></div>
+                  <div class="font-label text-label-lg text-print-ink">Customer Signature</div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="border-t border-print-ink pt-gutter-sm text-center">
+              <p class="font-body text-body-md font-bold text-print-ink">Terms and conditions are mentioned on backside.</p>
+            </footer>
+          </div>
+        </article>
+      `;
+    }
+
+    let currentMode = 'customer';
+    function setCopyMode(mode) {
+      currentMode = mode;
+      const data = loadReceiptData();
+      const container = document.getElementById('receipt-pages');
+      const badge = document.getElementById('print-mode-badge');
+
+      const btns = {
+        customer: document.getElementById('btn-copy-customer'),
+        banquet: document.getElementById('btn-copy-banquet'),
+        both: document.getElementById('btn-copy-both')
+      };
+      Object.keys(btns).forEach((k) => {
+        if (k === mode) {
+          btns[k].className = 'px-gutter-md py-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change';
+        } else {
+          btns[k].className = 'px-gutter-md py-gutter-xs font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change';
+        }
+      });
+
+      if (mode === 'customer') {
+        container.innerHTML = buildReceiptPage(data, 'Customer Copy');
+        badge.textContent = '1 A4 Page · Customer Copy';
+      } else if (mode === 'banquet') {
+        container.innerHTML = buildReceiptPage(data, 'Banquet Copy');
+        badge.textContent = '1 A4 Page · Banquet Copy';
+      } else {
+        container.innerHTML = buildReceiptPage(data, 'Customer Copy') + buildReceiptPage(data, 'Banquet Copy');
+        badge.textContent = '2 A4 Pages · Page 1 Customer + Page 2 Banquet';
+      }
+    }
+
+    setCopyMode('customer');
+  </script>
+
+
+</body></html>

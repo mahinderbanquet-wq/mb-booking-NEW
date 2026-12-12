@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated desk operator profile for Mahinder Banquet.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "FirmSettings": {
+      "title": "FirmSettings",
+      "description": "Banquet firm identity, address, phone numbers, and circular logo settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firmName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "firmAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "firmPhone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "logoInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "firmName", "firmAddress", "firmPhone", "logoInitials", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Banquet booking record and A4 receipt payload.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "bookingDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mobileNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "customerAddress": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "eventType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "pax": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "bookingType": {
+          "type": "string",
+          "enum": ["AC", "Non-AC"]
+        },
+        "banquetCharges": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "approxEstimate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "advanceAmount": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "firmName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "firmAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "firmPhone": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNumber",
+        "bookingDate",
+        "customerName",
+        "mobileNumber",
+        "eventDate",
+        "eventType",
+        "pax",
+        "bookingType",
+        "banquetCharges",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile document."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/FirmSettings" },
+      "description": "Firm configuration document (settingId = 'firm')."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Saved banquet booking records owned by the authenticated desk user."
+    }
+  }
+}

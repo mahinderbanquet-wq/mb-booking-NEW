@@ -1,0 +1,6 @@
+{
+  "name": "Mahinder Banquet",
+  "description": "Booking & Receipt Desk for Mahinder Banquet with A4 receipt printing, booking history search, backup/restore, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

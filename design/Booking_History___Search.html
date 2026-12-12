@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking History &amp; Search — Mahinder Banquet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="00b606e8b8b727c3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'print-ink': '#000000',
+        'print-paper': '#FFFFFF',
+        'light-primary': '#4E051A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B1D2F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7F5258',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEC3C9',
+        'light-on-secondary-container': '#321117',
+        'light-tertiary': '#002C16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004425',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#22191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E7D6D7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FBEAEB',
+        'light-surface-container-high': '#F5E4E5',
+        'light-surface-container-highest': '#EFDFDF',
+        'light-on-surface': '#22191A',
+        'light-on-surface-variant': '#544244',
+        'light-outline': '#877274',
+        'light-outline-variant': '#DAC0C2',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#400013',
+        'dark-primary-container': '#6B1D2F',
+        'dark-on-primary-container': '#FFD9DD',
+        'dark-secondary': '#F2B8BF',
+        'dark-on-secondary': '#321117',
+        'dark-secondary-container': '#653B41',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#97D4AA',
+        'dark-on-tertiary': '#00210F',
+        'dark-tertiary-container': '#004425',
+        'dark-on-tertiary-container': '#B2F1C5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#191112',
+        'dark-on-background': '#EFDFDF',
+        'dark-surface': '#191112',
+        'dark-surface-dim': '#140C0D',
+        'dark-surface-container-lowest': '#140C0D',
+        'dark-surface-container-low': '#22191A',
+        'dark-surface-container': '#261D1E',
+        'dark-surface-container-high': '#312829',
+        'dark-surface-container-highest': '#3C3233',
+        'dark-on-surface': '#EFDFDF',
+        'dark-on-surface-variant': '#DAC0C2',
+        'dark-outline': '#A28B8D',
+        'dark-outline-variant': '#544244',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- SHARED APP SHELL HEADER -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full border-2 border-light-primary flex items-center justify-center shrink-0">
+            <span class="font-headline text-title-md text-light-primary font-bold" data-design-text-token="title-md">MB</span>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-light-primary block leading-none" data-design-text-token="headline-md">Mahinder Banquet</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Booking &amp; Receipt Desk</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xs bg-light-surface-container p-1 rounded-md">
+          <a href="../booking-entry/BookingEntry.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change">New Booking</a>
+          <a href="BookingHistory.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Booking History</a>
+          <a href="../firm-settings/FirmSettings.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change">Firm Settings</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">cloud_done</span>
+          <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Synced · Offline Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- SEARCH & FILTER BAR -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Booking History</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Search by Customer Name, Mobile Number, Receipt Number, or Event Date</p>
+          </div>
+          <a href="../booking-entry/BookingEntry.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span>New Booking</span>
+          </a>
+        </div>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" oninput="renderBookings()" placeholder="Search name, mobile, receipt no (MB-2026-1042), or date (12 December 26)..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </section>
+
+      <!-- BOOKING RECORDS LIST -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saved Bookings</h2>
+          <span id="record-count" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">4 records</span>
+        </div>
+        <div id="bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <!-- BACKUP & RESTORE -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="border-b border-light-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Backup &amp; Restore</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Duplicate-safe JSON backup, restore, and CSV spreadsheet export</p>
+        </header>
+        <div id="backup-status" hidden class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-tertiary text-light-tertiary font-label text-label-lg"></div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="showBackupMsg(&#39;JSON backup prepared with 4 booking records (no duplicates).&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">backup</span>
+            <span>Export Backup (JSON)</span>
+          </button>
+          <button type="button" onclick="showBackupMsg(&#39;Select a JSON backup file to restore records without overwriting existing entries.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restore</span>
+            <span>Import &amp; Restore Backup</span>
+          </button>
+          <button type="button" onclick="showBackupMsg(&#39;CSV booking register ready for spreadsheet export.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_view</span>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="delete-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/60 flex items-center justify-center p-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-headline text-headline-md text-light-error">Confirm Delete Booking</h3>
+        <p id="delete-modal-msg" class="font-body text-body-md text-light-on-surface">Are you sure you want to permanently remove this booking record?</p>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closeDeleteModal()" class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline text-light-on-surface font-label text-label-lg">Cancel</button>
+          <button type="button" onclick="confirmDelete()" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-error text-light-on-error font-label text-label-lg">Delete Booking</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function formatEventDateFull(iso) {
+      if (!iso || !iso.includes('-')) return iso || '12 December 26';
+      const [y, m, d] = iso.split('-');
+      return `${d} ${MONTHS[parseInt(m, 10) - 1] || 'December'} ${y.slice(-2)}`;
+    }
+
+    const DEFAULT_BOOKINGS = [
+      {
+        id: 'bk_1', receiptNumber: 'MB-2026-1042', bookingDate: '12/12/26',
+        customerName: 'Rajesh Kumar Sharma', mobileNumber: '+91 98765 43210',
+        eventDate: '2026-12-12', eventType: 'Wedding Reception', pax: '350',
+        bookingType: 'AC', banquetCharges: '₹51,000', advanceAmount: '₹50,000'
+      },
+      {
+        id: 'bk_2', receiptNumber: 'MB-2026-1043', bookingDate: '14/12/26',
+        customerName: 'Sunita Verma', mobileNumber: '+91 98102 77341',
+        eventDate: '2027-01-05', eventType: 'Ring Ceremony', pax: '200',
+        bookingType: 'AC', banquetCharges: '₹35,000', advanceAmount: '₹25,000'
+      },
+      {
+        id: 'bk_3', receiptNumber: 'MB-2026-1044', bookingDate: '16/12/26',
+        customerName: 'Harpreet Singh Gill', mobileNumber: '+91 99114 60822',
+        eventDate: '2027-02-18', eventType: 'Sagan & Cocktail', pax: '420',
+        bookingType: 'AC', banquetCharges: '₹51,000', advanceAmount: '₹60,000'
+      },
+      {
+        id: 'bk_4', receiptNumber: 'MB-2026-1045', bookingDate: '18/12/26',
+        customerName: 'Manoj Aggarwal', mobileNumber: '+91 97170 33915',
+        eventDate: '2027-11-25', eventType: 'Silver Jubilee Dinner', pax: '180',
+        bookingType: 'Non-AC', banquetCharges: '₹35,000', advanceAmount: '₹20,000'
+      }
+    ];
+
+    let bookings = [];
+    try {
+      const saved = localStorage.getItem('mb_bookings');
+      bookings = saved ? JSON.parse(saved) : DEFAULT_BOOKINGS;
+    } catch (e) {
+      bookings = DEFAULT_BOOKINGS;
+    }
+
+    let pendingDeleteId = null;
+
+    function renderBookings() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const filtered = bookings.filter((b) => {
+        const fullDate = formatEventDateFull(b.eventDate).toLowerCase();
+        return (
+          b.customerName.toLowerCase().includes(q) ||
+          b.mobileNumber.toLowerCase().includes(q) ||
+          b.receiptNumber.toLowerCase().includes(q) ||
+          fullDate.includes(q) ||
+          (b.eventDate || '').includes(q)
+        );
+      });
+
+      document.getElementById('record-count').textContent = `${filtered.length} records`;
+      const listEl = document.getElementById('bookings-list');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center text-light-on-surface-variant font-body text-body-lg">No matching bookings found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((b) => {
+        const evFull = formatEventDateFull(b.eventDate);
+        return `
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <div>
+                <div class="font-mono text-label-sm text-light-primary font-bold tabular-nums">${b.receiptNumber}</div>
+                <h3 class="font-title text-title-lg text-light-on-surface">${b.customerName}</h3>
+                <div class="font-mono text-body-md text-light-on-surface-variant tabular-nums">${b.mobileNumber}</div>
+              </div>
+              <span class="px-gutter-sm py-1 rounded bg-light-surface-container text-light-primary font-label text-label-sm">${b.bookingType}</span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-md">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Event Date</div>
+                <div class="font-bold text-light-on-surface">${evFull}</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Function</div>
+                <div class="text-light-on-surface">${b.eventType} (${b.pax} PAX)</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Banquet Charges</div>
+                <div class="font-mono tabular-nums text-light-on-surface">${b.banquetCharges}</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">Advance</div>
+                <div class="font-mono tabular-nums text-light-tertiary font-bold">${b.advanceAmount}</div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <a href="../booking-entry/BookingEntry.html" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Edit</a>
+              <a href="../booking-entry/BookingEntry.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline text-light-on-surface font-label text-label-sm">Reprint</a>
+              <button type="button" onclick="askDelete('${b.id}', '${b.receiptNumber}')" class="px-gutter-md py-gutter-xs rounded border border-light-error text-light-error font-label text-label-sm ml-auto">Delete</button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function askDelete(id, receiptNo) {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-msg').textContent = `Are you sure you want to permanently delete receipt ${receiptNo}?`;
+      document.getElementById('delete-modal').hidden = false;
+    }
+    function closeDeleteModal() {
+      document.getElementById('delete-modal').hidden = true;
+      pendingDeleteId = null;
+    }
+    function confirmDelete() {
+      if (pendingDeleteId) {
+        bookings = bookings.filter((b) => b.id !== pendingDeleteId);
+        try { localStorage.setItem('mb_bookings', JSON.stringify(bookings)); } catch (e) {}
+        renderBookings();
+      }
+      closeDeleteModal();
+    }
+    function showBackupMsg(msg) {
+      const el = document.getElementById('backup-status');
+      el.textContent = msg;
+      el.hidden = false;
+    }
+
+    renderBookings();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,172 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'mahinderbanquet@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidString(data.email, 3, 254)
+        && isValidOptionalString(data, 'displayName', 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFirmSettings(data, userId) {
+      return data.keys().hasAll(['ownerId', 'firmName', 'firmAddress', 'firmPhone', 'logoInitials', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'firmName', 'firmAddress', 'firmPhone', 'logoInitials', 'logoDataUrl', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && isValidString(data.firmName, 1, 160)
+        && isValidString(data.firmAddress, 1, 300)
+        && isValidString(data.firmPhone, 1, 100)
+        && isValidString(data.logoInitials, 1, 6)
+        && isValidOptionalString(data, 'logoDataUrl', 60000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'receiptNumber', 'bookingDate', 'customerName',
+          'mobileNumber', 'eventDate', 'eventType', 'pax',
+          'bookingType', 'banquetCharges', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'receiptNumber', 'bookingDate', 'customerName',
+          'mobileNumber', 'customerAddress', 'eventDate', 'eventType',
+          'pax', 'bookingType', 'banquetCharges', 'approxEstimate',
+          'advanceAmount', 'notes', 'firmName', 'firmAddress', 'firmPhone',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && isValidString(data.receiptNumber, 1, 64)
+        && isValidString(data.bookingDate, 1, 32)
+        && isValidString(data.customerName, 1, 160)
+        && isValidString(data.mobileNumber, 1, 40)
+        && isValidOptionalString(data, 'customerAddress', 350)
+        && isValidString(data.eventDate, 1, 32)
+        && isValidString(data.eventType, 1, 160)
+        && isValidString(data.pax, 1, 20)
+        && data.bookingType in ['AC', 'Non-AC']
+        && isValidString(data.banquetCharges, 1, 40)
+        && isValidOptionalString(data, 'approxEstimate', 40)
+        && isValidOptionalString(data, 'advanceAmount', 40)
+        && isValidOptionalString(data, 'notes', 1000)
+        && isValidOptionalString(data, 'firmName', 160)
+        && isValidOptionalString(data, 'firmAddress', 300)
+        && isValidOptionalString(data, 'firmPhone', 100)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerifiedUser() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && (isOwner(userId) || isAdmin())
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt']);
+      allow delete: if false;
+
+      match /settings/{settingId} {
+        allow get: if isValidId(userId) && isValidId(settingId) && settingId == 'firm' && (isOwner(userId) || isAdmin());
+        allow list: if (isOwner(userId) || isAdmin()) && existing().ownerId == userId;
+        allow create: if isValidId(userId) && isValidId(settingId) && settingId == 'firm'
+          && (isOwner(userId) || isAdmin())
+          && isValidFirmSettings(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(settingId) && settingId == 'firm'
+          && (isOwner(userId) || isAdmin())
+          && isValidFirmSettings(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'firmName', 'firmAddress', 'firmPhone', 'logoInitials', 'logoDataUrl', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      match /bookings/{bookingId} {
+        allow get: if isValidId(userId) && isValidId(bookingId) && (isOwner(userId) || isAdmin());
+        allow list: if (isOwner(userId) || isAdmin()) && existing().ownerId == userId;
+        allow create: if isValidId(userId) && isValidId(bookingId)
+          && (isOwner(userId) || isAdmin())
+          && isValidBooking(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(bookingId)
+          && (isOwner(userId) || isAdmin())
+          && isValidBooking(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'receiptNumber', 'bookingDate', 'customerName', 'mobileNumber',
+            'customerAddress', 'eventDate', 'eventType', 'pax', 'bookingType',
+            'banquetCharges', 'approxEstimate', 'advanceAmount', 'notes',
+            'firmName', 'firmAddress', 'firmPhone', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(bookingId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}

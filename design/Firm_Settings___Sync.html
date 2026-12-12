@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firm Settings &amp; Sync — Mahinder Banquet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="00b606e8b8b727c3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'print-ink': '#000000',
+        'print-paper': '#FFFFFF',
+        'light-primary': '#4E051A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B1D2F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7F5258',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEC3C9',
+        'light-on-secondary-container': '#321117',
+        'light-tertiary': '#002C16',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004425',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#22191A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#E7D6D7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FBEAEB',
+        'light-surface-container-high': '#F5E4E5',
+        'light-surface-container-highest': '#EFDFDF',
+        'light-on-surface': '#22191A',
+        'light-on-surface-variant': '#544244',
+        'light-outline': '#877274',
+        'light-outline-variant': '#DAC0C2',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#400013',
+        'dark-primary-container': '#6B1D2F',
+        'dark-on-primary-container': '#FFD9DD',
+        'dark-secondary': '#F2B8BF',
+        'dark-on-secondary': '#321117',
+        'dark-secondary-container': '#653B41',
+        'dark-on-secondary-container': '#FFD9DD',
+        'dark-tertiary': '#97D4AA',
+        'dark-on-tertiary': '#00210F',
+        'dark-tertiary-container': '#004425',
+        'dark-on-tertiary-container': '#B2F1C5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#191112',
+        'dark-on-background': '#EFDFDF',
+        'dark-surface': '#191112',
+        'dark-surface-dim': '#140C0D',
+        'dark-surface-container-lowest': '#140C0D',
+        'dark-surface-container-low': '#22191A',
+        'dark-surface-container': '#261D1E',
+        'dark-surface-container-high': '#312829',
+        'dark-surface-container-highest': '#3C3233',
+        'dark-on-surface': '#EFDFDF',
+        'dark-on-surface-variant': '#DAC0C2',
+        'dark-outline': '#A28B8D',
+        'dark-outline-variant': '#544244',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- SHARED APP SHELL HEADER -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full border-2 border-light-primary flex items-center justify-center shrink-0">
+            <span class="font-headline text-title-md text-light-primary font-bold" data-design-text-token="title-md">MB</span>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-light-primary block leading-none" data-design-text-token="headline-md">Mahinder Banquet</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Booking &amp; Receipt Desk</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xs bg-light-surface-container p-1 rounded-md">
+          <a href="../booking-entry/BookingEntry.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change">New Booking</a>
+          <a href="../booking-history/BookingHistory.html" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change">Booking History</a>
+          <a href="FirmSettings.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Firm Settings</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[16px] text-light-tertiary" aria-hidden="true">cloud_done</span>
+          <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Synced · Offline Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- FIRM DETAILS EDITOR -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="border-b border-light-outline-variant pb-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Firm Details &amp; Logo</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Changes apply to the booking header and all printed A4 receipts</p>
+        </header>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full border-2 border-light-primary flex items-center justify-center shrink-0">
+            <span class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">MB</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Circular Outline Logo</span>
+            <button type="button" onclick="showSaveMsg(&#39;MB circular outline logo is active for app icon and A4 receipts.&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+              <span>Change Logo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Firm Name</span>
+            <input id="set-firm-name" type="text" value="Mahinder Banquet" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Firm Phone Number</span>
+            <input id="set-firm-phone" type="tel" value="+91 98110 45290, 011-27458821" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs md:col-span-2">
+            <span class="font-label text-label-lg text-light-on-surface">Firm Address</span>
+            <input id="set-firm-address" type="text" value="Plot 14, GT Karnal Road, Near Model Town Crossing, Delhi - 110009" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface">
+          </label>
+        </div>
+
+        <div id="settings-msg" hidden class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-tertiary text-light-tertiary font-label text-label-lg"></div>
+
+        <div>
+          <button type="button" onclick="showSaveMsg(&#39;Firm details updated for header and A4 print receipts.&#39;)" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Save Firm Details</button>
+        </div>
+      </section>
+
+      <!-- FIREBASE AUTH & REAL-TIME SYNC -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="border-b border-light-outline-variant pb-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Authorized Staff Account &amp; Cloud Sync</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Firebase Cloud Firestore Spark Plan · Persistent offline storage enabled</p>
+          </div>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-tertiary font-label text-label-sm text-light-tertiary">Connected · Real-time Sync</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Authorized Email</span>
+            <input type="email" value="desk@mahinderbanquet.in" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Password</span>
+            <input type="password" value="••••••••••••" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest font-body text-body-lg text-light-on-surface">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+          <label class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface">
+            <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span>Remember login session on this tablet</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="showSaveMsg(&#39;Password reset link sent to authorized email.&#39;)" class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline text-light-on-surface font-label text-label-sm">Forgot Password</button>
+            <button type="button" onclick="showSaveMsg(&#39;Signed out safely. Offline cache preserved.&#39;)" class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-error text-light-error font-label text-label-sm">Logout</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    function showSaveMsg(msg) {
+      const el = document.getElementById('settings-msg');
+      el.textContent = msg;
+      el.hidden = false;
+    }
+  </script>
+
+
+</body></html>
